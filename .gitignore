@@ -111,5 +111,7 @@ tmp/*.*
 .sisyphus
 .omo
 .github/CONTENT_STRATEGY.md
+# GTM docs live here and are always gitignored (house rule)
+.github/docs/
 .cortexkit
 
