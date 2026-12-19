@@ -1,4 +1,6 @@
 import type { GitHubRepo, GitHubResponse } from '~~/app/types/github';
+import { createError } from 'h3';
+import { defineCachedEventHandler, useRuntimeConfig } from 'nitropack/runtime';
 
 const GITHUB_USERNAME = 'vinayakkulkarni';
 const GITHUB_API = 'https://api.github.com';

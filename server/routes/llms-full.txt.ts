@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import { queryCollection } from '@nuxt/content/server';
+import { defineEventHandler, setHeader, getRequestURL } from 'h3';
 
 const PRIORITY_ROUTES = [
   '/',

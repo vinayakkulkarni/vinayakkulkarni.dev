@@ -1,3 +1,6 @@
+import { setHeader, getRouterParam, createError } from 'h3';
+import { defineCachedEventHandler, useRuntimeConfig } from 'nitropack/runtime';
+
 const UPSTREAM = 'https://github-contributions-api.jogruber.de/v4';
 const USERNAME_PATTERN = /^[a-z0-9-]{1,39}$/i;
 const TOP_REPO_LIMIT = 3;

@@ -23,3 +23,11 @@ minimumReleaseAgeExclude:
   - '@oxfmt/*'
   - oxlint
   - oxfmt
+  - maplibre-gl@6.23.0
+overrides:
+  # One @nuxt/kit: modules that pin kit 4 (e.g. @nuxt/fonts) otherwise skip
+  # their Nitro plugins on Nuxt 5 (NUXT_B8024).
+  '@nuxt/kit': 5.0.0-alpha.0
+  # nitropack 2.14 ships unwasm 0.5, whose parser rejects the SIMD opcodes in
+  # @cf-wasm/og 0.8's wasm, so /og/*.png 500s. unwasm 0.6 parses them.
+  'nitropack>unwasm': 0.6.4

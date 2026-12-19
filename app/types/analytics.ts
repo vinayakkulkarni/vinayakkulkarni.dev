@@ -35,7 +35,7 @@ export type PlausibleHandle = {
   event: (name: string, props: AnalyticsProps) => void;
 };
 
-/** The part of the `@openpanel/nuxt` client (`$openpanel`) the site uses. */
+/** The part of the `@openpanel/web` client (`$openpanel`) the site uses. */
 export type OpenPanelHandle = {
   track: (name: string, properties?: AnalyticsProps) => unknown;
 };
@@ -47,8 +47,9 @@ export type AnalyticsHandles = {
 };
 
 /**
- * The handles provided by plugins/5 (`$ga`) and plugins/7 (`$plausible`).
- * `undefined` when the plugin skipped (automation browser or missing ID).
+ * The handles provided by plugins/5 (`$ga`), plugins/6 (`$openpanel`) and
+ * plugins/7 (`$plausible`). `undefined` when the plugin skipped (automation
+ * browser or missing ID).
  *
  * Declared here because Nuxt's generated plugin-injection types
  * (.nuxt/types/plugins.d.ts) do not resolve under TypeScript 7 — every
@@ -58,6 +59,16 @@ export type AnalyticsHandles = {
 declare module '#app' {
   interface NuxtApp {
     $ga: GtagHandle | undefined;
+    $openpanel: OpenPanelHandle | undefined;
     $plausible: PlausibleHandle | undefined;
+  }
+}
+
+/** The globals the gtag.js and Plausible snippets read and write. */
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    plausible: (name: string, options?: { props?: AnalyticsProps }) => void;
   }
 }

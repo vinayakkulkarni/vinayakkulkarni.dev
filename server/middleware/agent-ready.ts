@@ -10,6 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { htmlToMarkdown } from '~~/server/utils/html-to-markdown';
 import { trackOpenPanelEvent } from '~~/server/utils/openpanel';
+import { defineEventHandler, setHeader, getRequestURL, getHeader } from 'h3';
 
 const ORIGIN = 'https://vinayakkulkarni.dev';
 

@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import { queryCollection } from '@nuxt/content/server';
+import { defineEventHandler, setHeader } from 'h3';
 
 export default defineEventHandler(async (event: H3Event) => {
   setHeader(event, 'Content-Type', 'application/json; charset=utf-8');

@@ -75,12 +75,9 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxtjs/color-mode',
     // Analytics fan out to three trackers via app/composables/use-analytics.ts:
-    // GA4 (@nuxt/scripts, plugins/5), OpenPanel (this module) and Plausible
-    // (official pa-*.js snippet, plugins/7). The OpenPanel module copies every
-    // `openpanel` option below into runtimeConfig.public (browser-exposed), so
-    // the client secret lives in the private runtimeConfig.openpanel block.
-    '@nuxt/scripts',
-    '@openpanel/nuxt',
+    // GA4 (gtag.js snippet, plugins/5), OpenPanel (@openpanel/web, plugins/6)
+    // and Plausible (official pa-*.js snippet, plugins/7). @nuxt/scripts and
+    // @openpanel/nuxt are not used: neither runs on Nuxt 5.
     '@nuxtjs/sitemap',
     '@vueuse/nuxt',
     'motion-v/nuxt',
@@ -172,19 +169,18 @@ export default defineNuxtConfig({
     ],
   },
 
-  openpanel: {
-    // Baked in at build time: prerendered pages embed runtimeConfig.public.
-    // Public ID (ships in the HTML), production project vinayakkulkarnidev.
-    clientId:
-      process.env.NUXT_PUBLIC_OPENPANEL_CLIENT_ID ??
-      'cb66da23-5300-4331-9cc6-538f4c078c44',
-    apiUrl: 'https://events.geoql.in/api',
-    trackScreenViews: true,
-    trackOutgoingLinks: true,
-    trackAttributes: true,
-    // The proxy handler hardcodes api.openpanel.dev and would bypass the
-    // self-hosted apiUrl; the browser POSTs to events.geoql.in directly.
-    proxy: false,
+  hooks: {
+    // @nuxt/content marks the collection dump route prerender:true. On
+    // Cloudflare with D1 the dump is a runtime route that reads
+    // /dump.articles.sql from the static assets; prerendering it answers 404
+    // on Nuxt 5, so the route must stay a runtime route.
+    'nitro:config'(nitroConfig) {
+      const route = '/__nuxt_content/articles/sql_dump.txt';
+      nitroConfig.routeRules = {
+        ...nitroConfig.routeRules,
+        [route]: { ...nitroConfig.routeRules?.[route], prerender: false },
+      };
+    },
   },
 
   content: {
@@ -238,8 +234,15 @@ export default defineNuxtConfig({
       // Loaded as `${plausibleApiHost}/js/pa-${plausibleScriptId}.js`.
       plausibleScriptId: 'WBom9BCe9ftyS8jGOKOsy',
       plausibleApiHost: 'https://analytics.geoql.in',
-      // OpenPanel's public clientId lives in runtimeConfig.public.openpanel
-      // (set by the `openpanel` block above), where @openpanel/nuxt reads it.
+      // Read by app/plugins/6.openpanel.client.ts. Baked in at build time:
+      // prerendered pages embed runtimeConfig.public. Production project
+      // vinayakkulkarnidev; the browser POSTs to the self-hosted instance.
+      openpanel: {
+        clientId:
+          process.env.NUXT_PUBLIC_OPENPANEL_CLIENT_ID ??
+          'cb66da23-5300-4331-9cc6-538f4c078c44',
+        apiUrl: 'https://events.geoql.in/api',
+      },
     },
   },
 
@@ -257,9 +260,11 @@ export default defineNuxtConfig({
     experimental: {
       wasm: true,
     },
+    // No `lazy`: with @cf-wasm/og 0.8 the lazy proxy hands workerd a
+    // non-Module and /og/*.png fails ("Argument 0 must be a
+    // WebAssembly.Module").
     wasm: {
       esmImport: true,
-      lazy: true,
     },
     rollupConfig: {
       output: {

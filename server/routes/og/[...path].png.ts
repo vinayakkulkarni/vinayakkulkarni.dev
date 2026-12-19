@@ -1,6 +1,12 @@
 // Dynamic OG image generation for vinayakkulkarni.dev
 // Uses @cf-wasm/og/workerd — only works on Cloudflare Workers, not Node.js dev
 import type { H3Event } from 'h3';
+import {
+  defineEventHandler,
+  setResponseHeaders,
+  getQuery,
+  createError,
+} from 'h3';
 
 // Satori element helper — plain JS objects, no React.
 // Satori requires display:flex on divs with 2+ children, and chokes on children:[].
@@ -121,6 +127,9 @@ export default defineEventHandler(async (event: H3Event) => {
         justifyContent: 'space-between',
         width: '100%',
         height: '100%',
+        // Satori (from @cf-wasm/og 0.8) sizes boxes as content-box, so the
+        // padding would push the footer past the right edge.
+        boxSizing: 'border-box',
         padding: '60px 64px',
         position: 'relative',
       },

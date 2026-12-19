@@ -115,3 +115,6 @@ tmp/*.*
 .github/docs/
 .cortexkit
 
+
+# git worktrees
+.worktrees/

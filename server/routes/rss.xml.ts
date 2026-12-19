@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import { queryCollection } from '@nuxt/content/server';
+import { defineEventHandler, setHeader } from 'h3';
 
 const BASE_URL = 'https://vinayakkulkarni.dev';
 const AUTHOR_NAME = 'Vinayak Kulkarni';

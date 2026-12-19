@@ -1,12 +1,4 @@
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { useCanonicalLink } from '~/composables/use-canonical-link';
 import {
   canonicalPath,
@@ -15,6 +7,16 @@ import {
 } from '#shared/utils/canonical';
 
 const ORIGIN = 'https://vinayakkulkarni.dev';
+
+// The middleware imports its h3 helpers; replace them with minimal fakes.
+vi.mock('h3', () => ({
+  defineEventHandler: <T>(h: T) => h,
+  getRequestURL: (event: { url: URL }) => event.url,
+  sendRedirect: (_event: unknown, location: string, status: number) => ({
+    location,
+    status,
+  }),
+}));
 
 // GSC flagged these as "Duplicate without user-selected canonical".
 const FLAGGED = [
@@ -47,22 +49,8 @@ describe('server/middleware/0.trailing-slash', () => {
   let handler: (event: FakeEvent) => Redirect | undefined;
 
   beforeAll(async () => {
-    // Nitro auto-imports, replaced by minimal fakes.
-    vi.stubGlobal('defineEventHandler', <T>(h: T) => h);
-    vi.stubGlobal('getRequestURL', (event: FakeEvent) => event.url);
-    vi.stubGlobal(
-      'sendRedirect',
-      (_event: FakeEvent, location: string, status: number) => ({
-        location,
-        status,
-      }),
-    );
     ({ default: handler } =
       await import('../../server/middleware/0.trailing-slash'));
-  });
-
-  afterAll(() => {
-    vi.unstubAllGlobals();
   });
 
   it.each(FLAGGED)('308s %s to the slash-less URL', (path) => {

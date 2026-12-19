@@ -4,6 +4,7 @@
 // (`run_worker_first: '/*/'` in nuxt.config.ts).
 import type { H3Event } from 'h3';
 import { trailingSlashRedirect } from '#shared/utils/canonical';
+import { defineEventHandler, getRequestURL, sendRedirect } from 'h3';
 
 export default defineEventHandler((event: H3Event) => {
   const url = getRequestURL(event);

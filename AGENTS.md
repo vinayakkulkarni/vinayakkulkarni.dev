@@ -5,7 +5,7 @@
 Personal portfolio for Vinayak Kulkarni -- GIS Engineer and Co-Founder.
 Static site with prerendered routes, deployed on Cloudflare Pages.
 
-- **Framework**: Nuxt 4 (compatibility version 4), Vue 3
+- **Framework**: Nuxt 5 alpha (`5.0.0-alpha.0`, Nitro v2 engine via `@nuxt/nitropack-server` + `nitropack` 2.14), Vue 3. Server handlers import h3 APIs explicitly (h3 v1); `@nuxt/kit` is overridden to the Nuxt 5 copy in `pnpm-workspace.yaml`.
 - **Styling**: Tailwind CSS v4, shadcn-vue (New York style)
 - **Maps**: MapLibre GL JS, @geoql/maplibre-gl-starfield
 - **Content**: @nuxt/content (Markdown articles)
@@ -28,7 +28,7 @@ Static site with prerendered routes, deployed on Cloudflare Pages.
 | Fonts      | @nuxt/fonts                                                                   | Inter                 |
 | Images     | @nuxt/image                                                                   | Optimization          |
 | Animation  | motion-v                                                                      | Vue motion library    |
-| Analytics  | Plausible snippet, @openpanel/nuxt, GA4 via @nuxt/scripts                     | `useAnalytics()`      |
+| Analytics  | Plausible snippet, @openpanel/web (plugin 6), GA4 loader (plugin 5)           | `useAnalytics()`      |
 | Utilities  | @vueuse/core, @vueuse/nuxt, clsx, tailwind-merge                              | Composables + cn()    |
 | Dev        | oxlint, oxfmt, typescript                                                     | Linting + formatting  |
 
@@ -65,7 +65,7 @@ Static site with prerendered routes, deployed on Cloudflare Pages.
 - Use `@geoql/v-maplibre` v3.x for map components -- v3 supports MapLibre GL v6. Do NOT use v2.x (it lacked required exports and crashed).
 - MapLibre GL v6 requires two extra steps in this app:
   - `setWorkerUrl('/maplibre/maplibre-gl-worker.mjs')` plus `scripts/sync-maplibre-worker.mjs` (run via `predev`/`prebuild`/`prepare`). MapLibre 6 resolves its worker from a runtime-computed URL, and the worker imports `./maplibre-gl-shared.mjs` by relative path, so a hashed bundle asset breaks it. `public/maplibre/` is generated and gitignored.
-  - Do not treat lint/typecheck/build as proof that an edge route works. After any `@cf-wasm/og` bump, fetch `/og/*.png` on workerd (`wrangler dev` on the build). 0.5.0 was verified this way.
+  - Do not treat lint/typecheck/build as proof that an edge route works. After any `@cf-wasm/og` bump, fetch `/og/*.png` on workerd (`wrangler dev` on the build). 0.8.1 was verified this way. It needs the `nitropack>unwasm` 0.6 override and `nitro.wasm` without `lazy`.
 - `VLayerStarfield` from `@geoql/v-maplibre/starfield` for globe starfield + sun rendering (requires `@geoql/maplibre-gl-starfield`)
 - Map components MUST be wrapped in `<ClientOnly>` -- MapLibre requires browser APIs
 - `VMap` renders its own container div and slots children after `loaded`; pass the container id through `options.container` instead of a template ref
