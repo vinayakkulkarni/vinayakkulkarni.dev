@@ -278,8 +278,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       h3:
-        specifier: ^1.15.11
-        version: 1.15.11
+        specifier: ^2.1.1
+        version: 2.1.1(crossws@0.4.17(srvx@1.0.10))
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -3838,8 +3838,8 @@ packages:
   h3@1.15.11:
     resolution: {integrity: sha512-L3THSe2MPeBwgIZVSH5zLdBBU90TOxarvhK9d04IDY2AmVS8j2Jz2LIWtwsGOU3lu2I5jCN7FNvVfY2+XyF+mg==}
 
-  h3@2.1.0:
-    resolution: {integrity: sha512-wyJkpg7aRVmuGetgeHUGzhY69EcF1uyhj8PnOrputSrIdWEiwKL5eGz7ZwaiqhyC0BW/0bQ5bsWGsOZssswbiw==}
+  h3@2.1.1:
+    resolution: {integrity: sha512-yRUnPlR5YTaEjF7QMv1EupeJK8AiWot2VVyIJzMM/7dgdEvWGYCD1bDlTfm0o0tglpagRBlQKmnDliLS+0nFmA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -8937,7 +8937,7 @@ snapshots:
   devframe@1.4.0(srvx@1.0.10):
     dependencies:
       crossws: 0.4.17(srvx@1.0.10)
-      h3: 2.1.0(crossws@0.4.17(srvx@1.0.10))
+      h3: 2.1.1(crossws@0.4.17(srvx@1.0.10))
       nostics: 1.4.0
       pathe: 2.0.3
     transitivePeerDependencies:
@@ -9347,7 +9347,7 @@ snapshots:
       ufo: 1.6.4
       uncrypto: 0.1.3
 
-  h3@2.1.0(crossws@0.4.17(srvx@1.0.10)):
+  h3@2.1.1(crossws@0.4.17(srvx@1.0.10)):
     dependencies:
       rou3: 1.0.0
       srvx: 1.0.10
