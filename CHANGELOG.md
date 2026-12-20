@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/vinayakkulkarni/vinayakkulkarni.dev/compare/v1.0.0...v1.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **articles:** format publish dates in IST so prerender and browser agree ([2fd6c27](https://github.com/vinayakkulkarni/vinayakkulkarni.dev/commit/2fd6c2778d0289f8d72babbfcaf56e2a771d1d29))
+* **seo:** give every page one h1 and fit titles and description to SERP limits ([a01d627](https://github.com/vinayakkulkarni/vinayakkulkarni.dev/commit/a01d6276e0e83ee95456b5576ece2c30abcd8a81))
+
 ## 1.0.0 (2026-10-28)
 
 
