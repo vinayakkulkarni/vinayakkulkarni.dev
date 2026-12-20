@@ -1,9 +1,9 @@
 <script setup lang="ts">
   useSeoMeta({
-    title: 'About - Vinayak Kulkarni',
+    title: 'About Vinayak Kulkarni - GIS Engineer & Co-Founder',
     description:
       'Co-Founder building geospatial infrastructure. Specializing in MapLibre, Planetiler, PMTiles, and Vue.js.',
-    ogTitle: 'About - Vinayak Kulkarni',
+    ogTitle: 'About Vinayak Kulkarni - GIS Engineer & Co-Founder',
     ogDescription:
       'Co-Founder building geospatial infrastructure. Specializing in MapLibre, Planetiler, PMTiles, and Vue.js.',
     ogUrl: 'https://vinayakkulkarni.dev/about',

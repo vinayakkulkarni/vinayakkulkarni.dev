@@ -10,9 +10,9 @@
     'Writing on GIS, MapLibre, vector tiles, PMTiles, and building with Vue.js, from an engineer taking geospatial products from zero to one.';
 
   useSeoMeta({
-    title: 'Articles - Vinayak Kulkarni',
+    title: 'Articles on GIS, Maps & Vue - Vinayak Kulkarni',
     description,
-    ogTitle: 'Articles - Vinayak Kulkarni',
+    ogTitle: 'Articles on GIS, Maps & Vue - Vinayak Kulkarni',
     ogDescription: description,
     ogUrl: `${SITE_URL}/articles`,
     ogImage: `${SITE_URL}/og/articles.png?title=Articles&description=${encodeURIComponent(description)}`,

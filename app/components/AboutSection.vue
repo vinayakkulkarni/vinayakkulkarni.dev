@@ -29,6 +29,7 @@
 
       <SplitText
         text="Building the geospatial infrastructure of the future."
+        tag="h1"
         by="words"
         :delay="80"
         :duration="0.5"

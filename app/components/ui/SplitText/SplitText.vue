@@ -12,6 +12,7 @@
       from?: Record<string, unknown>;
       to?: Record<string, unknown>;
       threshold?: number;
+      tag?: 'p' | 'h1' | 'h2' | 'h3';
       class?: string;
     }>(),
     {
@@ -21,6 +22,7 @@
       from: () => ({ opacity: 0, y: 40 }),
       to: () => ({ opacity: 1, y: 0 }),
       threshold: 0.1,
+      tag: 'p',
       class: '',
     },
   );
@@ -71,7 +73,11 @@
 </script>
 
 <template>
-  <p ref="el" :class="cn('flex flex-wrap whitespace-pre-wrap', props.class)">
+  <component
+    :is="props.tag"
+    ref="el"
+    :class="cn('flex flex-wrap whitespace-pre-wrap', props.class)"
+  >
     <span
       v-for="(word, wi) in words"
       :key="`${word.characters.join('')}-${wi}`"
@@ -91,5 +97,5 @@
       </component>
       <span v-if="word.needsSpace" class="whitespace-pre">&nbsp;</span>
     </span>
-  </p>
+  </component>
 </template>

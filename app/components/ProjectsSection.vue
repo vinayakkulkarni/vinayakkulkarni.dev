@@ -103,6 +103,7 @@
 
       <SplitText
         text="What I'm Building"
+        tag="h1"
         by="words"
         :delay="80"
         :duration="0.5"

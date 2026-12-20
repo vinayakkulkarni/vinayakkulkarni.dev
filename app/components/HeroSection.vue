@@ -127,14 +127,16 @@
         </span>
       </div>
 
-      <DecryptedText
-        text="Vinayak Kulkarni"
-        class="mb-4 block text-5xl font-bold tracking-tight text-white md:text-7xl"
-        :speed="60"
-        :max-iterations="15"
-        animate-on="view"
-        :sequential="true"
-      />
+      <h1>
+        <DecryptedText
+          text="Vinayak Kulkarni"
+          class="mb-4 block text-5xl font-bold tracking-tight text-white md:text-7xl"
+          :speed="60"
+          :max-iterations="15"
+          animate-on="view"
+          :sequential="true"
+        />
+      </h1>
 
       <div
         class="mb-8 flex items-center justify-center gap-2 text-xl text-white/80 md:text-2xl"

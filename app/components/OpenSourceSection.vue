@@ -41,6 +41,7 @@
 
       <SplitText
         text="I Love Open Source"
+        tag="h1"
         by="words"
         :delay="80"
         :duration="0.5"
